@@ -28,6 +28,7 @@ The first release targets PostgreSQL schema design and offline migration review.
 ## Verification evidence
 
 - 22 Pytest tests passed, including generated DDL and migrations against disposable PostgreSQL 16.9 databases. Alembic upgrade and metadata comparison passed.
+- PostgreSQL integration tests reuse the fixture's connection settings for SQLAlchemy inspection, including authentication to the disposable CI database.
 - 6 Vitest tests and 9 Playwright runs passed. The Playwright runs used the built frontend and PostgreSQL and covered the seven user workflows, screenshots, and the browser benchmark.
 - Python format and lint checks, frontend lint and TypeScript checks, the production build, and both dependency audits passed.
 - Compose built and started locally after the Windows restart. PostgreSQL 16.16 and the API reported healthy, Alembic reported `0001 (head)`, and the browser verified registration, SQL import, version comparison, migration download, and persistence across sign-ins at `http://localhost:8080`. The disposable test account was removed.

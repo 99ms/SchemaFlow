@@ -13,7 +13,7 @@ from tests.test_schema import import_schema
 
 
 @pytest.fixture
-def database():
+def postgres_database():
     dsn = os.getenv("POSTGRES_TEST_DSN")
     if not dsn:
         pytest.skip("Set POSTGRES_TEST_DSN to an administrative connection on a disposable PostgreSQL server")
@@ -22,15 +22,21 @@ def database():
         connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database)))
         config = psycopg.conninfo.conninfo_to_dict(dsn)
         config["dbname"] = database
+
+        def connect():
+            return psycopg.connect(**config)
+
         try:
-            with psycopg.connect(**config, autocommit=True) as test_connection:
-                yield test_connection
+            with connect() as test_connection:
+                test_connection.autocommit = True
+                yield test_connection, connect
         finally:
             connection.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database)))
 
 
 @pytest.mark.postgres
-def test_real_postgres_migration_with_representative_data(database):
+def test_real_postgres_migration_with_representative_data(postgres_database):
+    database, connect = postgres_database
     demo = example("commerce")
     seed, rollout, cleanup = [version.document for version in demo.versions]
     database.execute(ddl(seed))
@@ -45,7 +51,7 @@ def test_real_postgres_migration_with_representative_data(database):
     result = migration(rollout, cleanup)
     database.execute(result["forward"]["sql"])
     assert database.execute("SELECT email FROM customers").fetchone() == ("p@example.test",)
-    engine = create_engine("postgresql+psycopg://", creator=lambda: psycopg.connect(database.info.dsn))
+    engine = create_engine("postgresql+psycopg://", creator=connect)
     try:
         inspector = inspect(engine)
         for table in cleanup.tables:
@@ -67,7 +73,8 @@ def test_real_postgres_migration_with_representative_data(database):
 
 
 @pytest.mark.postgres
-def test_real_postgres_move_and_type_changes_across_foreign_key(database):
+def test_real_postgres_move_and_type_changes_across_foreign_key(postgres_database):
+    database, _ = postgres_database
     before = import_schema("""
         CREATE SCHEMA app;
         CREATE TABLE app.parent (id INT PRIMARY KEY);
