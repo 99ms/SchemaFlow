@@ -1,0 +1,16 @@
+.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+.local-postgres/
+.postgres-package.zip
+.local-*.sqlite
+.local-*.log
+.local-*.json
+.local-npm-lock/
+.playwright-browsers/

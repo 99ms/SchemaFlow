@@ -1,0 +1,21 @@
+name: Bug report
+description: Report an issue you can reproduce in SchemaFlow.
+title: "bug: "
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Include the steps and a minimal fictional schema if needed.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: SchemaFlow revision, OS, and browser
+  - type: markdown
+    attributes:
+      value: Remove secrets and private schema data. Report security issues privately as described in SECURITY.md.

@@ -1,0 +1,12 @@
+# Resolved for Python 3.12 from requirements-dev.in.
+-r requirements.lock
+colorama==0.4.6
+httpcore2==2.18.2
+httpx2==2.18.2
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.0.3
+ruff==0.12.2
+truststore==0.10.5

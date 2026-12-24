@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose an improvement to the design workflow.
+title: "feature: "
+body:
+  - type: textarea
+    attributes:
+      label: Workflow and goal
+      description: Describe the task you are trying to complete.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Example or acceptance criteria
+    validations:
+      required: true

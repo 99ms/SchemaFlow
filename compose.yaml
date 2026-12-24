@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: schemaflow
+      POSTGRES_USER: schemaflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-schemaflow-local-only}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schemaflow -d schemaflow"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://schemaflow:${POSTGRES_PASSWORD:-schemaflow-local-only}@postgres:5432/schemaflow
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      FORWARDED_ALLOW_IPS: "*"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 6s
+      timeout: 3s
+      retries: 10
+  web:
+    build: ./frontend
+    ports:
+      - "${SCHEMAFLOW_BIND:-127.0.0.1}:${SCHEMAFLOW_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  database:
