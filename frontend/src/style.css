@@ -120,7 +120,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .breadcrumb a { color: var(--muted); }
 .breadcrumb strong { font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .breadcrumb i { color: var(--dim); font-style: normal; padding: 0 2px; }
-.dialect { gap: 7px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; }
+.dialect { flex-shrink: 0; gap: 7px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; }
 .project-tabs { display: flex; height: 42px; border-bottom: 1px solid var(--border); padding: 0 15px; background: var(--side); overflow-x: auto; scrollbar-width: thin; }
 .project-tabs a { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; color: var(--muted); font-size: 12px; white-space: nowrap; border-bottom: 2px solid transparent; }
 .project-tabs a:hover { color: var(--fg); text-decoration: none; }

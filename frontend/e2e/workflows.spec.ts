@@ -171,6 +171,9 @@ test('browse examples and inspect tables on a narrow screen', async ({ page }) =
   await page.getByRole('article').filter({ hasText: 'Library management' }).getByRole('button', { name: 'Copy example' }).click()
   await page.getByRole('button', { name: /^books 3$/ }).click()
   await expect(page.getByRole('heading', { name: 'Table properties' })).toBeVisible()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `Horizontal overflow at ${width}px`).toBeLessThanOrEqual(width)
+  }
 })
 

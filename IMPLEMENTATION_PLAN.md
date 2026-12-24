@@ -23,6 +23,7 @@ The first release targets PostgreSQL schema design and offline migration review.
 - The comparison interface uses a unified structural view. It lists relationships touching changed tables and provides historical table inspection.
 - The parser preserves unsupported types and reports statements beyond its DDL subset. The planner blocks identity sequence changes, required-column backfills, unsupported casts, and rename collisions that need intermediate names.
 - Complex diagram editing targets desktop and tablet. Smaller screens use stacked explorer, canvas, and inspector panels.
+- On narrow viewports, the project breadcrumb truncates to keep the PostgreSQL label readable. The browser check covers widths of 390 and 320 pixels.
 - Canvas layout is deterministic. Placement of larger diagrams can be refined by hand. Project backup size and version counts are bounded.
 
 ## Verification evidence
