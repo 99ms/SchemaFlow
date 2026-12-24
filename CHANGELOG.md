@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 development
+## 1.0.0 - 2026-12-24
 
 - Added self-hosted accounts, owned projects, versioned backups, and four opt-in examples.
 - Added a React Flow designer with composite relationships, undo and redo, and revision-aware autosave.

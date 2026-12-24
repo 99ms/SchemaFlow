@@ -2,6 +2,8 @@
 
 SchemaFlow is a self-hosted PostgreSQL design workspace. Build entity-relationship diagrams, review imported DDL, save immutable schema versions, and compare changes before writing a migration.
 
+Read the [v1.0.0 release notes](https://github.com/99ms/SchemaFlow/releases/tag/v1.0.0).
+
 ![SchemaFlow designer with the E-commerce example](docs/designer.png)
 
 ![SchemaFlow dashboard with an example project and saved versions](docs/dashboard.png)
