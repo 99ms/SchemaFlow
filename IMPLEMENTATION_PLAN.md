@@ -32,6 +32,15 @@ The first release targets PostgreSQL schema design and offline migration review.
 - PostgreSQL integration tests reuse the fixture's connection settings for SQLAlchemy inspection, including authentication to the disposable CI database.
 - 6 Vitest tests and 9 Playwright runs passed. The Playwright runs used the built frontend and PostgreSQL and covered the seven user workflows, screenshots, and the browser benchmark.
 - Python format and lint checks, frontend lint and TypeScript checks, the production build, and both dependency audits passed.
-- Compose built and started locally after the Windows restart. PostgreSQL 16.16 and the API reported healthy, Alembic reported `0001 (head)`, and the browser verified registration, SQL import, version comparison, migration download, and persistence across sign-ins at `http://localhost:8080`. The disposable test account was removed.
+
+### Latest local Compose verification
+
+Rebuilt `main` at `ae1466c` with `docker compose up --build --detach --wait --wait-timeout 120` on Docker Desktop Engine 29.10.2. Compose reused the existing PostgreSQL volume.
+
+- PostgreSQL 16.16 and the API reported healthy. Alembic reported `0001 (head)`, and the proxied `/api/health` endpoint returned `{"status":"ok"}` at [localhost:8080](http://localhost:8080).
+- Chromium verified registration and login, PostgreSQL DDL import and relationship rendering, version snapshots, and schema edits that persisted across reloads and sign-ins.
+- Version comparison identified a removed column. The migration generator displayed a destructive-change warning and downloaded `migration.sql`.
+- The designer fit viewports of 320 px and 390 px without horizontal overflow.
+- The disposable test account and project were removed, and the Compose stack was left running.
 
 See the actual local timing results and reproduction commands. [Benchmarks](docs/BENCHMARKS.md)
